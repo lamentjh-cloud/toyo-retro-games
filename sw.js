@@ -1,7 +1,7 @@
 'use strict';
 // Prefix scoped to this collection's directory: never delete caches belonging to other apps.
 const PREFIX='toyo-retro-white-room:'+self.registration.scope+':';
-const CACHE=PREFIX+'3.2.1';
+const CACHE=PREFIX+'3.2.2';
 const ROOT=new URL('./',self.registration.scope);
 const INDEX=new URL('index.html',ROOT).href;
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'].map(x=>new URL(x,ROOT).href);
