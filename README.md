@@ -1,26 +1,59 @@
-# TOYO RETRO GAME COLLECTION — WHITE ROOM
+# AI TOYO Studio · Retro Game Collection
+## Graphics Remaster — Complete Edition v1.1
 
-PWA 배포용 파일입니다. 게임 10종, WHITE ROOM 전시관, 설치 아이콘 02가 포함됩니다.
+2026-12-29 · 14종 통합 그래픽 리마스터
 
-## GitHub Pages 배포
-1. GitHub에서 새 공개 저장소를 만듭니다. 예: `toyo-retro-games`.
-2. 압축파일을 풀어 **파일들을 저장소 최상위(root)**에 올립니다. ZIP 자체를 올리는 것이 아닙니다.
-3. 저장소 Settings → Pages → Build and deployment → Source → Deploy from a branch를 선택합니다.
-4. Branch는 main, 폴더는 /(root)로 선택하고 Save.
-5. 배포가 완료되면 Settings → Pages에 표시된 실제 HTTPS URL을 엽니다. 저장소 이름이 위 예와 같다면 일반적으로 https://<계정명>.github.io/toyo-retro-games/ 형식입니다.
-6. 갤럭시에서 크롬으로 접속하여 '앱 설치' 또는 크롬 메뉴(⋮)의 '홈 화면에 추가 / 앱 설치'를 선택합니다.
-7. 첫 실행은 인터넷에 연결해 '오프라인 준비 완료' 표시를 기다립니다. 이후 네트워크를 끄고 재실행하여 확인합니다.
+### 실행
 
-GitHub 공식 안내: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-GitHub Pages의 공개 사이트는 다른 사람도 접속할 수 있습니다. 개인용 게임만 들어 있으며 외부 계정/API/광고는 사용하지 않습니다.
+1. ZIP을 전체 압축 해제합니다.
+2. `index.html`을 브라우저에서 엽니다.
+3. 원하는 게임을 선택합니다.
 
-## 파일
-- index.html: 게임 전체 + 전시관 + 조작 UI
-- manifest.webmanifest: PWA 메타데이터
-- sw.js: 오프라인 캐시
-- icon-192.png, icon-512.png, icon-maskable-512.png: 설치 아이콘
-- .nojekyll: GitHub Pages 정적 파일 설정
+`games/`의 각 HTML은 독립 실행형입니다. 별도 설치, 라이브러리, 서버 또는 인터넷 연결이 필요하지 않습니다. 키보드와 화면상의 버튼을 이용할 수 있습니다.
 
-기존 HTML 게임 파일의 최고 기록은 저장 origin이 다르므로 새 PWA에 자동으로 이전되지 않습니다. PWA에서 새로 플레이한 최고 기록은 브라우저 저장소에 저장됩니다.
+### 수록 기종
 
-업데이트 시 index.html 및 필요한 파일을 교체하고 sw.js의 CACHE 버전을 올립니다. 다른 게임의 캐시를 지우지 않도록 scope별로 관리합니다.
+| ID | 게임 | 원본 BGM |
+|---|---|---|
+| DR-01 | DUST RIDER | Dust & Sparks |
+| CR-02 | CAVERN RUNNER | Blue Vector |
+| ST-03 | SNOW TRACE | Alpine Glide |
+| MW-04 | MARSH WATCH | Reed Country |
+| CR-05 | COASTLINE RUN | Sunset Circuit |
+| AE-06 | ABYSS EXPLORER | Below the Blue |
+| LL-07 | LOCAL LINE | Last Local |
+| OL-08 | ORBIT LANDER | Orbital Window |
+| RC-09 | RIVER CREEL | Quiet Current |
+| FR-10 | FIRE RESCUE | 원본 트랙 |
+| TC-11 | TOWER CONTROL | Approach Clearance |
+| ME-12 | MIDNIGHT EXPRESS | Lights Beyond the Breakwater |
+| ML-13 | MOUNTAIN LIFT | 원본 트랙 |
+| PM-14 | PLATFORM MASTER | 원본 트랙 |
+
+### 변경 사항
+
+- 기존 14종의 게임기 디자인, 조작, 물리 및 미션 규칙, 오리지널 BGM을 바탕으로 인게임 그래픽을 개량했습니다.
+- LOCAL LINE v1.1: 가속·제동 레버 밑의 불투명한 CSS 패널을 제거하고 원본 사진의 부분 텍스처와 레버를 사용했습니다. 가동 부분만 움직이도록 구현했으며, 볼륨 손잡이도 중복 표시되지 않도록 교체했습니다.
+- MOUNTAIN LIFT는 v1.1을 사용합니다.
+- RIVER CREEL v1.1: 다섯 어종의 형태, 지느러미, 유영 애니메이션과 LCD 해상도 개선.
+- ABYSS EXPLORER v1.1: 오징어의 움직이는 촉수, 파손된 침몰선과 해상도 개선.
+- MIDNIGHT EXPRESS v1.1: 야간 바다, 달빛, 해안선, 갑판, 주변 선박·암초 그래픽 개선.
+- 각 게임의 BGM ON/OFF 및 BGM 음량은 효과음 SOUND, VOL과 별도로 제어됩니다. 브라우저 자동 재생 제한 때문에 최초 클릭 또는 키 입력 이후 재생됩니다.
+- 화면 미리보기는 코드에서 실제로 렌더링한 캔버스 이미지와 원본 게임기 디자인을 합성한 것입니다.
+
+### GitHub Pages
+
+1. 이 ZIP을 압축 해제합니다.
+2. GitHub 저장소를 생성한 뒤 압축 해제한 파일과 폴더를 저장소 루트에 올립니다. 바깥쪽 폴더 자체가 아니라 그 안의 `index.html`, `games/`, `previews/`, `.nojekyll`, `README.md`를 유지합니다.
+3. 저장소의 Settings → Pages에서 Deploy from a branch를 선택하고, 업로드한 브랜치(예: main)와 /(root)를 선택하여 저장합니다.
+4. GitHub Pages 배포가 끝나면 표시되는 사이트 주소로 접속합니다.
+
+별도 빌드나 패키지 설치가 필요하지 않습니다. 실제 GitHub 저장소에는 아직 업로드하지 않았습니다.
+
+공개 배포용 파일 구조를 준비했으며, 재사용·재배포 라이선스는 별도로 지정하지 않았습니다.
+
+### 검증 범위
+
+새 6종과 LOCAL LINE은 JS 실행, 게임 상태 업데이트, Canvas 렌더링, 원본 BGM의 이벤트 예약, BGM 토글·음량 이벤트를 검증했습니다. 추가 수정한 수중 3종의 JS 실행, 게임 루프, 캔버스 렌더링, 원본 BGM 예약 및 볼륨 토글도 동일한 방식으로 확인했습니다. 전체 14종 파일과 갤러리 상대 경로, ZIP 무결성을 확인했습니다. 실제 브라우저의 화면 및 스피커 청음, 모든 스테이지 완주 테스트는 아직 진행하지 않았습니다.
+
+© AI TOYO Studio
